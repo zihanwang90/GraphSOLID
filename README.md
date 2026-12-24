@@ -72,19 +72,27 @@ python scripts/run_original_graphsolid_followups.py --suite updated_baselines --
 python scripts/run_original_graphsolid_followups.py --suite t_sensitivity --dataset Cora --device cuda:0 --t_values 50 100 200 400
 ```
 
-## Result summaries
+## Results and revision-response artifacts
 
-Selected cleaned summaries are included in `docs/results/`:
+Result summaries and supporting materials are directly browsable under docs/results/README.md:
 
-- `cleaned_results_v13.md`: follow-up baseline, ablation, and generated-sample diagnostic summaries;
-- `table2_cb_loss_row.md`: Class-Balanced Loss result summary;
-- `classwise_f1_table5_five_seed.md`: a five-seed class-wise F1 result summary.
+- Cora-LT five-seed class-wise F1 summary: docs/results/classwise_f1_cora_lt_five_seed_summary.md
+- Cora-LT T=50 paired component-ablation analysis: docs/results/paired_seed_analysis_cora_lt_t50.md
+- Follow-up artifact index and experiment scope: docs/results/followup_artifact_index.md
+- Class-Balanced Loss summary: docs/results/table2_cb_loss_row.md
+- Selected baseline, ablation, and generation-diagnostic summaries: docs/results/cleaned_results_v13.md
 
-These files are selected summaries rather than a complete set of raw experiment logs. Results should be interpreted with the experimental settings and scope described in each file.
+The follow-up runner is directly available at scripts/run_original_graphsolid_followups.py. Its run suites write per-run configurations, console logs, per-seed aggregate-metric CSVs, and summary CSVs.
+
+A supplementary Cora-LT run bundle is available at artifacts/cora_lt_followup_outputs_20260911.zip. It contains 66 files across updated-baseline, T=50 tuned-ablation, and T=50/T=100 candidate suites. The bundle covers Cora only, with seeds 100–104; it is not the raw six-dataset main-table record. The GraphSANN-style and BAT-style names in the runner identify the included variants and do not imply official-code reproductions.
+
+Reproduce the paired T=50 component-ablation analysis with:
+
+    python scripts/analyze_paired_ablation_seeds.py
 
 ## Data and artifact scope
 
-The public bundle focuses on the original public benchmark code path. It does not include private datasets, Kaggle credentials, raw experiment logs, generated model checkpoints, or large local experiment outputs. Public benchmark datasets are expected to be obtained through their original sources or the supported dataset-loading utilities.
+The public bundle and supplementary Cora-LT archive expose the original benchmark code, selected run logs, configurations, and per-seed aggregate-metric CSVs. They do not include private datasets, Kaggle credentials, generated model checkpoints, or large local experiment outputs. Public benchmark datasets are expected to be obtained through their original sources or the supported dataset-loading utilities.
 
 ## License
 
