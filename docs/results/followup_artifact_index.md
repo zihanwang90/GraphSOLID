@@ -1,6 +1,6 @@
 # Supplementary Cora-LT follow-up artifact index
 
-Archive: artifacts/cora_lt_followup_outputs_20260911.zip  
+Archive: [cora_lt_followup_outputs_20260911.zip](../../artifacts/cora_lt_followup_outputs_20260911.zip)  
 SHA-256: cdcdcdb8f53e545af038e24f74d817eaeda212a43852f23261c6150e42fab2fd  
 Archive size: 609,167 bytes  
 Contents: 66 files across three follow-up suites; all summary rows identify dataset Cora and seeds 100–104.
@@ -19,8 +19,8 @@ Each experiment directory includes the available seed CSVs, configuration JSON f
 
 These are Cora-only supplementary follow-up runs from the original benchmark code path. They expose run-level evidence and execution settings. They must not be conflated with the six-dataset main-table results or represented as raw logs for that main table. The GraphSANN-style and BAT-style entries are the names used by the included runner; they are not claims of faithful reproduction of the official external implementations.
 
-The separate classwise_f1_cora_lt_five_seed_summary.md reports per-class mean ± standard deviation over five original benchmark runs. It is an aggregate class-wise summary, not a raw per-seed-by-class matrix.
+The separate [classwise_f1_cora_lt_five_seed_summary.md](classwise_f1_cora_lt_five_seed_summary.md) reports per-class mean ± standard deviation over five original benchmark runs. It is an aggregate class-wise summary, not a raw per-seed-by-class matrix.
 
-The paired Cora-LT T=50 component-ablation test is documented in paired_seed_analysis_cora_lt_t50.md and can be regenerated with scripts/analyze_paired_ablation_seeds.py.
+The paired Cora-LT T=50 component-ablation test is documented in [paired_seed_analysis_cora_lt_t50.md](paired_seed_analysis_cora_lt_t50.md) and can be regenerated with [analyze_paired_ablation_seeds.py](../../scripts/analyze_paired_ablation_seeds.py).
 
 The archive contains no private datasets, credentials, or model checkpoints. Benchmark data are expected to be obtained from their public source through the project data loader.
