@@ -74,19 +74,19 @@ python scripts/run_original_graphsolid_followups.py --suite t_sensitivity --data
 
 ## Results and revision-response artifacts
 
-Result summaries and supporting materials are directly browsable under docs/results/README.md:
+Result summaries and supporting materials are directly browsable under [docs/results/README.md](docs/results/README.md):
 
-- Cora-LT five-seed class-wise F1 summary: docs/results/classwise_f1_cora_lt_five_seed_summary.md
-- Cora-LT T=50 paired component-ablation analysis: docs/results/paired_seed_analysis_cora_lt_t50.md
-- Follow-up artifact index and experiment scope: docs/results/followup_artifact_index.md
-- Class-Balanced Loss summary: docs/results/table2_cb_loss_row.md
-- Selected baseline, ablation, and generation-diagnostic summaries: docs/results/cleaned_results_v13.md
+- [Cora-LT five-seed class-wise F1 summary](docs/results/classwise_f1_cora_lt_five_seed_summary.md)
+- [Cora-LT T=50 paired component-ablation analysis](docs/results/paired_seed_analysis_cora_lt_t50.md)
+- [Follow-up artifact index and experiment scope](docs/results/followup_artifact_index.md)
+- [Class-Balanced Loss summary](docs/results/table2_cb_loss_row.md)
+- [Selected baseline, ablation, and generation-diagnostic summaries](docs/results/cleaned_results_v13.md)
 
-The follow-up runner is directly available at scripts/run_original_graphsolid_followups.py. Its run suites write per-run configurations, console logs, per-seed aggregate-metric CSVs, and summary CSVs.
+The follow-up runner is directly available at [scripts/run_original_graphsolid_followups.py](scripts/run_original_graphsolid_followups.py). Its run suites write per-run configurations, console logs, per-seed aggregate-metric CSVs, and summary CSVs.
 
-A supplementary Cora-LT run bundle is available at artifacts/cora_lt_followup_outputs_20260911.zip. It contains 66 files across updated-baseline, T=50 tuned-ablation, and T=50/T=100 candidate suites. The bundle covers Cora only, with seeds 100–104; it is not the raw six-dataset main-table record. The GraphSANN-style and BAT-style names in the runner identify the included variants and do not imply official-code reproductions.
+A supplementary Cora-LT run bundle is available at [artifacts/cora_lt_followup_outputs_20260911.zip](artifacts/cora_lt_followup_outputs_20260911.zip). It contains 66 files across updated-baseline, T=50 tuned-ablation, and T=50/T=100 candidate suites. The bundle covers Cora only, with seeds 100–104; it is not the raw six-dataset main-table record. The GraphSANN-style and BAT-style names in the runner identify the included variants and do not imply official-code reproductions.
 
-Reproduce the paired T=50 component-ablation analysis with:
+Reproduce the paired T=50 component-ablation analysis with [scripts/analyze_paired_ablation_seeds.py](scripts/analyze_paired_ablation_seeds.py):
 
     python scripts/analyze_paired_ablation_seeds.py
 
