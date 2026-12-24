@@ -1,34 +1,31 @@
 # GraphSOLID
 
-GraphSOLID is a research codebase for long-tailed node classification with diffusion-based minority node augmentation. The public release focuses on the original benchmark experiment path before the private UpbitHack replacement.
+GraphSOLID is a research codebase for imbalanced graph node classification with diffusion-based minority-node augmentation.
 
-## What Is Included
+## Public source bundle
 
-- GraphSOLID training entry point: `main_te.py`
-- Long-tailed GNN baselines and loss baselines
-- Diffusion-based feature generation, center-loss guidance, classifier-free guidance, and learned edge completion
-- Follow-up experiment runners for component analysis, updated baselines, diffusion-step sensitivity, class-balanced loss, and class-wise analysis
-- Cleaned result summaries under `docs/results/`
+The complete source snapshot is provided as **[GraphSOLID-HeteroSOLID-public.zip](./GraphSOLID-HeteroSOLID-public.zip)**. Download and extract this archive before running the commands below. The paths in this README are relative to the extracted directory.
 
-Private datasets, generated model checkpoints, raw logs, Kaggle tokens, and large experiment outputs are intentionally excluded.
+The archive contains:
+
+- GraphSOLID training entry points, including `main_te.py`;
+- model, diffusion, graph-building, and utility modules under `src/`;
+- experiment configuration files under `configs/`;
+- follow-up experiment runners under `scripts/`;
+- the recorded software environment (`environment.yml`) and package list (`requirements.txt`);
+- selected cleaned result summaries under `docs/results/`.
+
+The follow-up runner `scripts/run_original_graphsolid_followups.py` provides the `table4`, `ablation`, `t_sensitivity`, `updated_baselines`, `final_candidates`, and `tuned_ablation` suites. It writes per-run configurations and logs to its output directory when experiments are executed.
 
 ## Environment
 
-The experiments were developed with PyTorch and PyTorch Geometric. A typical setup is:
+The project was developed with Python 3.10, PyTorch, and PyTorch Geometric. The archive includes an environment snapshot in `environment.yml` and a compact package list in `requirements.txt`.
 
-```bash
-conda create -n graphsolid python=3.10 -y
-conda activate graphsolid
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-pip install torch-geometric torch-scatter torch-sparse -f https://data.pyg.org/whl/torch-2.5.0+cu121.html
-pip install -r requirements.txt
-```
+CUDA and PyTorch-Geometric wheels are platform-specific. When recreating the environment on a different machine, install the PyTorch and PyG builds that match that machine's CUDA runtime, following the official PyTorch and PyG installation instructions. The environment file is a recorded environment snapshot; its local prefix and platform-specific package builds may need adjustment.
 
-If your CUDA/PyTorch version differs, install the matching PyG wheels from the official PyG wheel index.
+## Quick start
 
-## Quick Start
-
-Run GraphSOLID on a benchmark long-tailed split:
+After extracting the archive and activating a compatible environment, a five-run Cora-LT GraphSOLID experiment can be launched with:
 
 ```bash
 python main_te.py \
@@ -61,7 +58,13 @@ python main_te.py \
   --no_plot
 ```
 
-Run the packaged follow-up suite:
+To inspect the follow-up runner's available options:
+
+```bash
+python scripts/run_original_graphsolid_followups.py --help
+```
+
+Examples of follow-up runs:
 
 ```bash
 python scripts/run_original_graphsolid_followups.py --suite table4 --dataset Cora --device cuda:0
@@ -69,25 +72,20 @@ python scripts/run_original_graphsolid_followups.py --suite updated_baselines --
 python scripts/run_original_graphsolid_followups.py --suite t_sensitivity --dataset Cora --device cuda:0 --t_values 50 100 200 400
 ```
 
-For queue-style execution on Kaggle or a remote GPU machine, set `GRAPHSOLID_PYTHON` if needed:
+## Result summaries
 
-```bash
-export GRAPHSOLID_PYTHON=python
-bash scripts/run_original_graphsolid_next_queue.sh
-```
+Selected cleaned summaries are included in `docs/results/`:
 
-## Results
+- `cleaned_results_v13.md`: follow-up baseline, ablation, and generated-sample diagnostic summaries;
+- `table2_cb_loss_row.md`: Class-Balanced Loss result summary;
+- `classwise_f1_table5_five_seed.md`: a five-seed class-wise F1 result summary.
 
-Selected cleaned result tables are provided in `docs/results/`:
+These files are selected summaries rather than a complete set of raw experiment logs. Results should be interpreted with the experimental settings and scope described in each file.
 
-- `cleaned_results_v13.md`: updated baselines, tuned ablations, and quality diagnostics
-- `table2_cb_loss_row.md`: Class-Balanced Loss row for Table 2
-- `classwise_f1_table5_five_seed.md`: five-seed class-wise F1 table for Table 5
+## Data and artifact scope
 
-## Datasets
+The public bundle focuses on the original public benchmark code path. It does not include private datasets, Kaggle credentials, raw experiment logs, generated model checkpoints, or large local experiment outputs. Public benchmark datasets are expected to be obtained through their original sources or the supported dataset-loading utilities.
 
-The original benchmark experiments use public citation/co-purchase/coauthor graph datasets supported by PyTorch Geometric. The raw data directory is ignored by git and can be regenerated or downloaded locally when running experiments.
+## License
 
-## Notes
-
-This repository is prepared for reproducible research release. It does not include private UpbitHack data or private local experiment artifacts.
+A project-level license for the GraphSOLID code is not currently included in this repository. The presence of license files in individual third-party subdirectories applies to those components only and should not be interpreted as a license for the complete GraphSOLID project. A project-level license should be added by the repository owner once the intended reuse terms are selected.
