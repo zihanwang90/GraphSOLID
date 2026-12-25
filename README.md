@@ -96,4 +96,6 @@ The public bundle and supplementary Cora-LT archive expose the original benchmar
 
 ## License
 
-A project-level license for the GraphSOLID code is not currently included in this repository. The presence of license files in individual third-party subdirectories applies to those components only and should not be interpreted as a license for the complete GraphSOLID project. A project-level license should be added by the repository owner once the intended reuse terms are selected.
+The original GraphSOLID code and project documentation in this repository are licensed under the MIT License. See the [LICENSE](./LICENSE) file for the full license text.
+
+This project-level license applies to original materials authored for GraphSOLID. Third-party components retain their respective licenses and notices; license files in individual third-party subdirectories continue to govern those components. Public benchmark datasets remain subject to the terms of their original sources.
